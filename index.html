@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#190f28" />
+  <title>For Naila | A Birthday Made of Love</title>
+  <meta name="description" content="A little birthday universe made with love for Naila, from Ali Ammad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #190f28;
+      --plum: #291633;
+      --rose: #f2a6b8;
+      --rose-light: #ffd8df;
+      --gold: #e9c58b;
+      --cream: #fff5ef;
+      --muted: #d9c8d7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--cream); background: var(--night);
+      font-family: "DM Sans", sans-serif; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(173,92,133,.23), transparent 34%),
+        radial-gradient(ellipse at 85% 30%, rgba(226,174,139,.13), transparent 30%),
+        radial-gradient(ellipse at 50% 90%, rgba(119,68,139,.25), transparent 40%),
+        linear-gradient(145deg, #170e24, #24132f 55%, #160d22);
+    }
+    .grain { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: .11; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
+    .topbar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 25px clamp(20px, 6vw, 84px);
+    }
+    .brand { color: var(--rose-light); letter-spacing: .18em; font-size: .72rem; text-transform: uppercase; }
+    .top-note { color: #d8c3d3; font-size: .78rem; letter-spacing: .08em; }
+    .hero {
+      min-height: 100svh; display: grid; place-items: center; text-align: center;
+      padding: 110px 22px 80px; position: relative; isolation: isolate;
+    }
+    .hero::before {
+      content: ""; position: absolute; width: min(76vw, 720px); aspect-ratio: 1;
+      border: 1px solid rgba(233,197,139,.19); border-radius: 50%; z-index: -1;
+      box-shadow: 0 0 90px rgba(242,166,184,.08), inset 0 0 90px rgba(242,166,184,.05);
+      animation: breathe 7s ease-in-out infinite;
+    }
+    .hero::after {
+      content: "✦"; position: absolute; top: 22%; right: 17%; color: var(--gold);
+      font-size: 1.1rem; text-shadow: 0 0 20px var(--gold); animation: twinkle 2.6s infinite;
+    }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .32em; font-size: .7rem; margin-bottom: 25px; }
+    h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 500; }
+    h1 { font-size: clamp(4.2rem, 12vw, 9.5rem); line-height: .92; margin: 0; letter-spacing: -.055em; }
+    h1 span { display: block; font-style: italic; color: var(--rose-light); text-shadow: 0 10px 45px rgba(242,166,184,.2); }
+    .hero-sub { color: var(--muted); max-width: 540px; line-height: 1.8; margin: 28px auto 0; font-size: clamp(.95rem, 2vw, 1.08rem); }
+    .from { margin-top: 28px; color: var(--gold); font-family: "Playfair Display", serif; font-style: italic; font-size: 1.25rem; }
+    .primary-btn, .ghost-btn {
+      border: 0; border-radius: 999px; padding: 15px 25px; cursor: pointer;
+      font: 600 .85rem "DM Sans", sans-serif; letter-spacing: .04em; transition: .3s ease;
+    }
+    .primary-btn {
+      margin-top: 36px; color: #29172b; background: linear-gradient(110deg, #f6c8ce, #e8c58d);
+      box-shadow: 0 12px 35px rgba(233,197,139,.18);
+    }
+    .primary-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 42px rgba(233,197,139,.28); }
+    .scroll-cue { position: absolute; bottom: 26px; color: #c5aec2; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; }
+    .scroll-cue::after { content: ""; display: block; width: 1px; height: 35px; margin: 12px auto 0; background: linear-gradient(var(--rose), transparent); }
+    .section { padding: 115px 22px; position: relative; }
+    .wrap { width: min(100%, 980px); margin: auto; }
+    .section-head { text-align: center; margin-bottom: 54px; }
+    .section-head .eyebrow { margin-bottom: 16px; }
+    h2 { font-size: clamp(2.6rem, 6vw, 4.7rem); line-height: 1.05; margin: 0; }
+    .section-intro { color: var(--muted); line-height: 1.8; max-width: 590px; margin: 18px auto 0; }
+    .nickname-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .nickname {
+      min-height: 138px; display: grid; place-items: center; text-align: center;
+      border: 1px solid rgba(255,216,223,.16); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+      backdrop-filter: blur(12px); transition: transform .35s, border-color .35s;
+    }
+    .nickname:hover { transform: translateY(-6px); border-color: rgba(233,197,139,.55); }
+    .nickname strong { font: italic 1.8rem "Playfair Display", serif; color: var(--rose-light); }
+    .nickname small { color: #bfaabd; font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; margin-top: -25px; }
+    .letter-shell {
+      border: 1px solid rgba(233,197,139,.28); border-radius: 26px; padding: clamp(28px, 6vw, 68px);
+      background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      box-shadow: 0 30px 100px rgba(0,0,0,.18); position: relative; overflow: hidden;
+    }
+    .letter-shell::before { content: "♡"; position: absolute; right: 28px; top: 0; font: 9rem "Playfair Display"; color: rgba(242,166,184,.07); }
+    .letter-kicker { color: var(--gold); letter-spacing: .2em; text-transform: uppercase; font-size: .68rem; }
+    .letter-shell h3 { font-size: clamp(2rem, 4vw, 3rem); color: var(--rose-light); margin: 15px 0 25px; }
+    .letter-shell p { color: #e4d6e1; line-height: 2; font-size: 1rem; max-width: 740px; position: relative; }
+    .signature { color: var(--gold) !important; font: italic 1.65rem "Playfair Display", serif !important; margin-top: 30px; }
+    .dua-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .dua {
+      padding: 28px; border-left: 2px solid var(--gold); border-radius: 0 16px 16px 0;
+      background: rgba(255,255,255,.045);
+    }
+    .dua p { color: #e8dbe5; line-height: 1.85; margin: 0; }
+    .dua span { display: block; color: var(--gold); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 12px; }
+    .finale { text-align: center; padding: 135px 22px 150px; }
+    .finale h2 { max-width: 800px; margin: 0 auto; }
+    .finale h2 em { color: var(--rose-light); }
+    .finale p { color: var(--muted); line-height: 1.8; max-width: 540px; margin: 22px auto; }
+    .surprise {
+      display: none; max-width: 650px; margin: 34px auto 0; padding: 28px;
+      border: 1px solid rgba(233,197,139,.35); border-radius: 20px;
+      background: rgba(255,255,255,.06); animation: appear .7s both;
+    }
+    .surprise.show { display: block; }
+    .surprise h3 { color: var(--rose-light); font-size: 2rem; margin: 0 0 12px; }
+    .surprise p { margin: 0; }
+    footer { text-align: center; padding: 30px 20px 45px; color: #9e879f; font-size: .72rem; letter-spacing: .08em; }
+    .heart {
+      position: fixed; bottom: -30px; z-index: 6; pointer-events: none;
+      color: var(--rose); opacity: .8; animation: floatUp linear forwards;
+      text-shadow: 0 0 14px rgba(242,166,184,.45);
+    }
+    .petal {
+      position: fixed; top: -25px; z-index: 4; pointer-events: none;
+      color: #f3b6c3; opacity: .65; animation: fall linear forwards;
+    }
+    .sparkle { position: absolute; color: var(--gold); animation: twinkle 3s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.05); opacity: .6; } }
+    @keyframes twinkle { 50% { opacity: .25; transform: scale(.7) rotate(25deg); } }
+    @keyframes floatUp { to { transform: translateY(-115vh) rotate(35deg); opacity: 0; } }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    @keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 650px) {
+      .topbar { padding: 20px; } .top-note { display: none; }
+      .nickname-grid { grid-template-columns: repeat(2, 1fr); }
+      .nickname { min-height: 115px; } .nickname strong { font-size: 1.55rem; }
+      .dua-grid { grid-template-columns: 1fr; }
+      .section { padding: 85px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <nav class="topbar">
+    <div class="brand">A little world for Naila</div>
+    <div class="top-note">Made with love · From Ali Ammad</div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <span class="sparkle" style="left:18%;top:30%">✧</span>
+      <span class="sparkle" style="left:78%;bottom:25%;animation-delay:1s">✦</span>
+      <div>
+        <div class="eyebrow">Today, the stars celebrate you</div>
+        <h1>Happy <span>Birthday</span> Naila</h1>
+        <p class="hero-sub">Some people make the world feel softer, brighter, and more beautiful just by being in it. Today is all about celebrating you.</p>
+        <div class="from">With love, Ali Ammad</div>
+        <button class="primary-btn" onclick="document.querySelector('#nicknames').scrollIntoView({behavior:'smooth'})">Open your birthday surprise <span aria-hidden="true">♡</span></button>
+      </div>
+      <div class="scroll-cue">A little birthday journey</div>
+    </section>
+
+    <section class="section" id="nicknames">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A name for every kind of smile</div>
+          <h2>My favourite names<br><em style="color:var(--rose-light)">for my favourite person.</em></h2>
+          <p class="section-intro">Every nickname carries a little memory, a little affection, and a whole lot of warmth.</p>
+        </div>
+        <div class="nickname-grid">
+          <div class="nickname"><strong>Byghum</strong><small>My precious one</small></div>
+          <div class="nickname"><strong>Kaka</strong><small>My special name</small></div>
+          <div class="nickname"><strong>Mithi</strong><small>Sweet as sunshine</small></div>
+          <div class="nickname"><strong>Pyari</strong><small>Always cherished</small></div>
+          <div class="nickname"><strong>Shona</strong><small>A heart full of love</small></div>
+          <div class="nickname"><strong>Naina</strong><small>Beautiful soul</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A little note from my heart</div>
+          <h2>For you, Naila.</h2>
+        </div>
+        <article class="letter-shell">
+          <div class="letter-kicker">To my Byghum, Kaka, Mithi, Pyari, Shona & Naina</div>
+          <h3>On your beautiful day...</h3>
+          <p>Happy Birthday, Naila. I hope today reminds you how special you are and how much happiness you bring into the lives around you. You deserve days filled with peace, reasons to smile, kind people, and moments that become beautiful memories.</p>
+          <p>I may not always find the perfect words, but I truly wish the very best for you. May your dreams find their way to you, may your worries become lighter, and may every new chapter bring something wonderful. Keep your beautiful heart, keep believing in yourself, and never forget how valuable you are.</p>
+          <p>Thank you for being you. I hope this little page brings a smile to your face today, just as your happiness means so much to me. May this birthday be the beginning of a year that treats you gently and gives you countless reasons to feel grateful.</p>
+          <p class="signature">Always wishing you happiness,<br>Ali Ammad ♡</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="duas">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A few heartfelt prayers</div>
+          <h2>My duas for you.</h2>
+          <p class="section-intro">May Allah bless your new year of life with goodness beyond what words can describe.</p>
+        </div>
+        <div class="dua-grid">
+          <div class="dua"><span>For your heart</span><p>May Allah fill your heart with peace, contentment, kindness, and a happiness that stays even on ordinary days.</p></div>
+          <div class="dua"><span>For your dreams</span><p>May Allah make the best paths easy for you, guide every step you take, and bless your efforts with beautiful results.</p></div>
+          <div class="dua"><span>For your health</span><p>May Allah grant you good health, strength, protection, and a long life filled with meaningful moments.</p></div>
+          <div class="dua"><span>For your future</span><p>May Allah keep you surrounded by sincere people, protect you from every difficulty, and write endless khair in your destiny. Ameen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale" id="surprise">
+      <div class="eyebrow">One last little wish</div>
+      <h2>May your life always be as <em>beautiful as your smile.</em></h2>
+      <p>And now, one final birthday wish, made especially for you.</p>
+      <button class="primary-btn" id="surpriseBtn">Tap for your final surprise ✨</button>
+      <div class="surprise" id="surpriseCard">
+        <h3>Keep shining, Naila! ♡</h3>
+        <p>May this year bring you unexpected joy, answered duas, peaceful mornings, lovely memories, and a thousand little reasons to smile. You deserve so much goodness. Happy Birthday once again!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with care by Ali Ammad · Happy Birthday, Naila ♡</footer>
+
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function makeFloaties() {
+      if (reduceMotion) return;
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = ['♡', '♥', '✧'][Math.floor(Math.random() * 3)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (12 + Math.random() * 19) + 'px';
+      heart.style.animationDuration = (7 + Math.random() * 7) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 15000);
+    }
+    function makePetal() {
+      if (reduceMotion) return;
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.textContent = Math.random() > .5 ? '✿' : '❀';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.fontSize = (10 + Math.random() * 13) + 'px';
+      petal.style.animationDuration = (9 + Math.random() * 8) + 's';
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 18000);
+    }
+    if (!reduceMotion) {
+      setInterval(makeFloaties, 850);
+      setInterval(makePetal, 1700);
+    }
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      document.getElementById('surpriseCard').classList.add('show');
+      document.getElementById('surpriseBtn').textContent = 'A wish just for you ♡';
+      document.getElementById('surpriseCard').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'center'});
+      if (!reduceMotion) for (let i = 0; i < 22; i++) setTimeout(makeFloaties, i * 55);
+    });
+  </script>
+</body>
+</html>
